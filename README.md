@@ -4,7 +4,7 @@ A content team for short-form video creators, run by Claude Code on your own lap
 
 You film and approve. Claude does the rest: writes scripts in your voice, edits your clips into finished reels, sorts your footage, makes trial versions with different hooks, and ranks every reel by **follows per 1,000 views** so you know what to make more of.
 
-I'm not a CS person. I built this with Claude Code to run my own Instagram, and this is a clean copy of it.
+I built this to run my own Instagram, and this is a clean copy of it.
 
 ## What's in it
 
