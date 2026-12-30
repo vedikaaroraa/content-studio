@@ -1,0 +1,350 @@
+[
+ {
+  "id": "talking-head",
+  "name": "Talking head",
+  "use_for": "Talking to camera: facts, steps, advice. A good default.",
+  "description": "Clean white lowercase captions, 3-4 words at a time, lower third. Hook in a white box at the top for the first 3 seconds. Silences cut tight. Add music in the app at 5-10% volume.",
+  "captions": {
+   "enabled": true,
+   "font": "Arial",
+   "size": 64,
+   "bold": true,
+   "color": "#FFFFFF",
+   "outline_color": "#000000",
+   "outline": 4,
+   "shadow": 0,
+   "case": "lower",
+   "words_per_line": 4,
+   "margin_v": 520,
+   "strip_punct": true
+  },
+  "hook": {
+   "font": "Arial",
+   "size": 58,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "box_alpha": "00",
+   "margin_v": 260,
+   "seconds": 3.0,
+   "follow_case": true
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.45,
+   "pad": 0.12
+  }
+ },
+ {
+  "id": "walk-and-talk",
+  "name": "Walk and talk",
+  "use_for": "Saying something while walking, cooking or packing.",
+  "description": "Smaller captions, 5 words at a time, gentler silence cutting so it still feels natural. Hook stays on for 4 seconds.",
+  "captions": {
+   "enabled": true,
+   "font": "Arial",
+   "size": 54,
+   "bold": true,
+   "color": "#FFFFFF",
+   "outline_color": "#000000",
+   "outline": 3,
+   "shadow": 0,
+   "case": "lower",
+   "words_per_line": 5,
+   "margin_v": 560,
+   "strip_punct": true
+  },
+  "hook": {
+   "font": "Arial",
+   "size": 52,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "box_alpha": "00",
+   "margin_v": 260,
+   "seconds": 4.0,
+   "follow_case": true
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -38,
+   "min_silence": 0.8,
+   "pad": 0.2
+  }
+ },
+ {
+  "id": "vibe",
+  "name": "Vibe / b-roll edit",
+  "use_for": "Travel, friends, outfit and event edits with music and no talking.",
+  "description": "No speech captions. One line of lowercase text for the whole reel, soft and small, no box. Silences not cut (there is music). Pick the song in the app.",
+  "captions": {
+   "enabled": false,
+   "font": "Arial",
+   "size": 54,
+   "bold": true,
+   "color": "#FFFFFF",
+   "outline_color": "#000000",
+   "outline": 2,
+   "shadow": 0,
+   "case": "lower",
+   "words_per_line": 4,
+   "margin_v": 520,
+   "strip_punct": true
+  },
+  "hook": {
+   "font": "Georgia",
+   "size": 56,
+   "color": "#FFFFFF",
+   "box_color": "#000000",
+   "box_alpha": "C8",
+   "margin_v": 300,
+   "seconds": 0,
+   "follow_case": true
+  },
+  "cut": {
+   "enabled": false,
+   "noise_db": -35,
+   "min_silence": 0.5,
+   "pad": 0.1
+  }
+ },
+ {
+  "id": "desk-explainer",
+  "name": "Desk explainer",
+  "use_for": "Sit-down advice and how-to reels filmed at a desk.",
+  "description": "Small lowercase title at the top. Speech captions one word at a time, big white lowercase, centred mid-frame. Tight cuts. Tip: put the current point on a screen behind you.",
+  "captions": {
+   "enabled": true,
+   "font": "Arial",
+   "size": 92,
+   "bold": true,
+   "color": "#FFFFFF",
+   "outline_color": "#000000",
+   "outline": 0,
+   "shadow": 3,
+   "case": "lower",
+   "words_per_line": 1,
+   "margin_v": 0,
+   "align": 5,
+   "strip_punct": true
+  },
+  "hook": {
+   "font": "Arial",
+   "size": 60,
+   "color": "#FFFFFF",
+   "box": false,
+   "box_color": "#000000",
+   "box_alpha": "70",
+   "margin_v": 250,
+   "seconds": 0,
+   "follow_case": true,
+   "bold": false
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.4,
+   "pad": 0.1
+  }
+ },
+ {
+  "id": "lifestyle-vlog",
+  "name": "Lifestyle vlog",
+  "use_for": "Everyday life clips set to music: getting ready, food, city walks.",
+  "description": "One clean white sentence-case line in the top third for the whole reel, soft shadow, no box. No speech captions unless you talk. Silences not cut.",
+  "captions": {
+   "enabled": false,
+   "font": "Arial",
+   "size": 56,
+   "bold": true,
+   "color": "#FFFFFF",
+   "outline_color": "#000000",
+   "outline": 0,
+   "shadow": 2,
+   "case": "as-is",
+   "words_per_line": 5,
+   "margin_v": 420,
+   "strip_punct": true
+  },
+  "hook": {
+   "font": "Helvetica Neue",
+   "size": 66,
+   "color": "#FFFFFF",
+   "box": false,
+   "box_color": "#000000",
+   "box_alpha": "70",
+   "margin_v": 360,
+   "seconds": 0,
+   "follow_case": false,
+   "bold": false
+  },
+  "cut": {
+   "enabled": false,
+   "noise_db": -35,
+   "min_silence": 0.5,
+   "pad": 0.1
+  }
+ },
+ {
+  "id": "pop",
+  "name": "Pop (dynamic explainer)",
+  "use_for": "High-retention talking-head reels: lists and step-by-step advice.",
+  "description": "Every pause cut, sped up (pitch kept). Bold captions 3 words at a time, each word pops in as you say it, spoken word in yellow, key numbers in green. Hook box until the first point, then a numbered card per point with a stat pill. Punch-in zooms, whoosh and tick sound effects. Use with --cards (see examples/cards.json).",
+  "captions": {
+   "enabled": true,
+   "mode": "pop",
+   "font": "Arial Black",
+   "size": 86,
+   "words_per_line": 3,
+   "y": 1250,
+   "highlight": "#FFE14D",
+   "keyword": "#7CFF8A"
+  },
+  "hook": {
+   "font": "Arial Black",
+   "size": 62,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "margin_v": 215,
+   "seconds": 0
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.3,
+   "pad": 0.06
+  },
+  "zoom": true
+ },
+ {
+  "id": "tiktok-pop",
+  "name": "TikTok pop (TikTok Sans)",
+  "use_for": "Same as pop, in TikTok Sans.",
+  "description": "Same as pop (pauses cut, cards, stat pills, zooms, sound effects) but all text is TikTok Sans ExtraBold, lowercase.",
+  "captions": {
+   "enabled": true,
+   "mode": "pop",
+   "font": "TikTok Sans ExtraBold",
+   "size": 90,
+   "words_per_line": 3,
+   "y": 1250,
+   "highlight": "#FFE14D",
+   "keyword": "#7CFF8A",
+   "bold": false,
+   "case": "lower"
+  },
+  "hook": {
+   "font": "TikTok Sans ExtraBold",
+   "size": 62,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "margin_v": 215,
+   "seconds": 0
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.3,
+   "pad": 0.06
+  },
+  "zoom": true
+ },
+ {
+  "id": "tiktok-plain",
+  "name": "TikTok plain subtitles",
+  "use_for": "Fast talking-head reels with a native look.",
+  "description": "Native-looking white subtitles (TikTok Sans SemiBold, no highlights, no pop, no zooms) with very basic white cards. Pauses cut.",
+  "captions": {
+   "enabled": true,
+   "mode": "pop",
+   "font": "TikTok Sans SemiBold",
+   "size": 78,
+   "words_per_line": 3,
+   "y": 1250,
+   "highlight": "#FFFFFF",
+   "keyword": "#FFFFFF",
+   "bold": false,
+   "case": "lower",
+   "pop": false
+  },
+  "hook": {
+   "font": "TikTok Sans SemiBold",
+   "size": 62,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "margin_v": 215,
+   "seconds": 0
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.3,
+   "pad": 0.06
+  },
+  "zoom": false
+ },
+ {
+  "id": "tiktok-plain-low",
+  "name": "TikTok plain subtitles (captions lower)",
+  "use_for": "Close-up framing.",
+  "description": "Same as tiktok-plain with captions lower, for close-ups where your face fills the middle.",
+  "captions": {
+   "enabled": true,
+   "mode": "pop",
+   "font": "TikTok Sans SemiBold",
+   "size": 78,
+   "words_per_line": 3,
+   "y": 1540,
+   "highlight": "#FFFFFF",
+   "keyword": "#FFFFFF",
+   "bold": false,
+   "case": "lower",
+   "pop": false
+  },
+  "hook": {
+   "font": "TikTok Sans SemiBold",
+   "size": 62,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "margin_v": 215,
+   "seconds": 0
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.3,
+   "pad": 0.06
+  },
+  "zoom": false
+ },
+ {
+  "id": "pop-low",
+  "name": "Pop (captions lower)",
+  "use_for": "Close-up framing.",
+  "description": "Same as pop with captions lower, for close-ups where your face fills the middle.",
+  "captions": {
+   "enabled": true,
+   "mode": "pop",
+   "font": "Arial Black",
+   "size": 86,
+   "words_per_line": 3,
+   "y": 1540,
+   "highlight": "#FFE14D",
+   "keyword": "#7CFF8A"
+  },
+  "hook": {
+   "font": "Arial Black",
+   "size": 62,
+   "color": "#111111",
+   "box_color": "#FFFFFF",
+   "margin_v": 215,
+   "seconds": 0
+  },
+  "cut": {
+   "enabled": true,
+   "noise_db": -35,
+   "min_silence": 0.3,
+   "pad": 0.06
+  },
+  "zoom": true
+ }
+]
