@@ -1,0 +1,8 @@
+.venv/
+models/
+footage/
+edits/
+carousels/*/
+.DS_Store
+__pycache__/
+data/reels.json

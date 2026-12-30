@@ -1,0 +1,5 @@
+faster-whisper>=1.0
+imageio-ffmpeg>=0.5
+Pillow>=10.0
+# optional, only for importing straight from an iPhone over USB:
+# pymobiledevice3
