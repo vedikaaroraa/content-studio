@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F9; --bg2:#E3ECF6; --card:rgba(255,255,255,.72); --card-solid:#fff; --line:rgba(20,36,58,.10);
+  --ink:#14243A; --muted:#5C6F86; --soft:#8A9AB0; --accent:#3D6FB6; --accent-soft:#DCE8F7;
+  --good:#2E8B57; --good-soft:#DFF2E7; --mid:#B7791F; --mid-soft:#FBF0DA; --bad:#B54747; --bad-soft:#F8E1E1;
+  --shadow:0 1px 2px rgba(20,36,58,.05),0 8px 24px rgba(20,36,58,.06); --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1621; --bg2:#141D2B; --card:rgba(28,38,54,.78); --card-solid:#1C2636; --line:rgba(255,255,255,.08);
+  --ink:#E8EEF6; --muted:#9FB0C6; --soft:#73839A; --accent:#7FA8E3; --accent-soft:#22324A;
+  --good:#5CC48A; --good-soft:#18352A; --mid:#E3B25A; --mid-soft:#3A2F17; --bad:#E58080; --bad-soft:#3D2222;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}}
+:root[data-theme="dark"]{
+  --bg:#0F1621; --bg2:#141D2B; --card:rgba(28,38,54,.78); --card-solid:#1C2636; --line:rgba(255,255,255,.08);
+  --ink:#E8EEF6; --muted:#9FB0C6; --soft:#73839A; --accent:#7FA8E3; --accent-soft:#22324A;
+  --good:#5CC48A; --good-soft:#18352A; --mid:#E3B25A; --mid-soft:#3A2F17; --bad:#E58080; --bad-soft:#3D2222;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;letter-spacing:.2px}
+h1{font-size:40px;line-height:1.05} h2{font-size:28px} h3{font-size:20px}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{padding:28px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:"Instrument Serif",serif;font-size:26px;padding:0 10px 18px}
+.brand small{display:block;font:500 12px Inter;color:var(--muted)}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border:0;background:none;color:var(--muted);font:500 14px Inter;border-radius:10px;cursor:pointer}
+nav button:hover{background:var(--card);color:var(--ink)}
+nav button.on{background:var(--card-solid);color:var(--ink);box-shadow:var(--shadow)}
+nav .num{font:500 11px Inter;color:var(--soft);width:18px}
+main{padding:32px clamp(16px,3vw,44px) 60px;max-width:1280px;width:100%}
+.sub{color:var(--muted);margin:6px 0 24px;max-width:70ch}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))} .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))} .g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi .v{font-family:"Instrument Serif",serif;font-size:38px;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.kpi .s{color:var(--soft);font-size:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--accent-soft);color:var(--accent);white-space:nowrap;flex-shrink:0;align-self:flex-start;line-height:1.6}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.mid{background:var(--mid-soft);color:var(--mid)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.grey{background:var(--line);color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted)} .soft{color:var(--soft)} .small{font-size:12.5px}
+.btn{border:1px solid var(--line);background:var(--card-solid);color:var(--ink);padding:7px 13px;border-radius:9px;font:500 13px Inter;cursor:pointer}
+.btn:hover{border-color:var(--accent)} .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.ghost{background:none}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--card-solid);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.list-item{padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.list-item:hover{background:var(--card-solid)} .list-item.on{background:var(--card-solid);border-color:var(--line);box-shadow:var(--shadow)}
+.reel{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.reel:first-of-type{border-top:0}
+.reel a{color:var(--ink);text-decoration:none} .reel a:hover{color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto;max-height:560px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{font-size:11px;font-weight:600;color:var(--soft);text-transform:uppercase;padding:0 4px}
+.day{min-height:118px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.day.past{opacity:.55} .day.today{outline:2px solid var(--accent)} .day.over{background:var(--accent-soft)}
+.day .d{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.ev{font-size:12px;line-height:1.3;padding:6px 7px;border-radius:8px;background:var(--card-solid);border:1px solid var(--line);margin-bottom:4px;cursor:grab;box-shadow:var(--shadow)}
+.ev.reel-k{border-left:3px solid var(--accent)} .ev.carousel-k{border-left:3px solid var(--good)} .ev.trial-k{border-left:3px solid var(--mid)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.thumb{border-radius:10px;overflow:hidden;background:var(--line);aspect-ratio:9/16;position:relative;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:1px 6px;border-radius:6px}
+video{width:100%;border-radius:12px;background:#000;max-height:560px}
+.slides{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px} .slides img{height:300px;border-radius:10px;box-shadow:var(--shadow)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+.copy{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--card-solid);border:1px solid var(--line);border-radius:9px;padding:9px 11px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:500;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.mdview{white-space:pre-wrap;font-size:13.5px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.theme{position:fixed;top:14px;right:16px}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr} nav{position:static;height:auto;display:flex;overflow-x:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+  nav .brand{display:none} nav button{width:auto;white-space:nowrap} .split{grid-template-columns:1fr}
+  .cal{grid-template-columns:repeat(2,1fr)} .cal .dow{display:none} h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="nav">
+    <div class="brand">content studio<small id="handle"></small></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<button class="btn ghost theme" id="themeBtn" title="Toggle theme">◐</button>
+<div class="toast" id="toast"></div>
+<script>
+const TABS=[["home","Today"],["trends","Today's trends"],["brain","My brain"],["working","What's working"],["calendar","Calendar"],["scripts","Scripts"],["styles","Styling board"],["edits","Edits"],["footage","Footage"],["trials","Trial reels"]];
+let S=null, tab=(()=>{try{return localStorage.getItem('tab')||'home'}catch(e){return 'home'}})(), selScript=null, selBrain=null, scriptFilter='all', footCat='all', sortKey='posted', sortDir=-1, calMonth=null;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toString();
+const today=new Date().toISOString().slice(0,10);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+async function load(){S=await (await fetch('/api/state')).json();const h=document.getElementById('handle');if(h)h.textContent=(S.profile||{}).handle||'';render()}
+async function save(name,content){const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,content})});toast(r.ok?'Saved':'Save failed')}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into Claude.'))}
+function reveal(p){fetch('/api/reveal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:p})})}
+function setTab(t){tab=t;try{localStorage.setItem('tab',t)}catch(e){};render();window.scrollTo(0,0)}
+function navR(){const n=$('#nav');n.querySelectorAll('button').forEach(b=>b.remove());TABS.forEach(([k,l],i)=>{const b=document.createElement('button');b.innerHTML=`<span class="num">${String(i).padStart(2,'0')}</span>${l}`;b.className=k===tab?'on':'';b.onclick=()=>setTab(k);n.appendChild(b)})}
+function bucket(r){if(r.follows_per_1k==null)return null;if(r.follows_per_1k>=4)return'double';if(r.follows_per_1k<0.5&&r.views>=1000)return'dont';return'keep'}
+const median=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0};
+const statusPill=s=>{const m={posted:'good','ready to film':'good','ready to post':'good',written:'',filmed:'',review:'mid',idea:'grey','needs research':'mid','needs your email':'bad',approved:'good','needs changes':'bad'};return `<span class="pill ${m[s]??'grey'}">${esc(s)}</span>`};
+function prompts(list){return list.map(p=>`<div class="copy" onclick='copy(${JSON.stringify(p)})'>${esc(p)}</div>`).join('')}
+
+function render(){navR();const m=$('#main');m.innerHTML=({home,trends,brain,working,calendar,scripts,styles,edits,footage,carousels,trials}[tab]||home)();after()}
+let after=()=>{};
+
+function home(){
+  after=()=>{};
+  const up=S.calendar.filter(c=>c.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+  const needs=[...S.calendar.filter(c=>c.date>=today&&/needs/.test(c.status)).map(c=>`${c.title}: ${c.status}`),...S.edits.filter(e=>e.status==='review').map(e=>`edit "${e.name}" is ready for you to review`)];
+  const r30=S.reels.filter(r=>r.posted>=new Date(Date.now()-30*864e5).toISOString().slice(0,10));
+  const views30=r30.reduce((a,r)=>a+(r.views||0),0), fol30=r30.reduce((a,r)=>a+(r.follows||0),0);
+  const withF=S.reels.filter(r=>r.follows_per_1k!=null&&r.category), cats=[...new Set(withF.map(r=>r.category))];
+  const best=cats.sort((a,b)=>median(withF.filter(r=>r.category===b).map(r=>r.follows_per_1k))-median(withF.filter(r=>r.category===a).map(r=>r.follows_per_1k)))[0]||'Best category';
+  const res=withF.filter(r=>r.category===best), oth=S.reels.filter(r=>r.category!==best&&r.follows_per_1k!=null);
+  return `<h1>hi ${esc((S.profile||{}).name||'there')}</h1><p class="sub">You film and approve. Claude does the rest. Everything below updates when Claude finishes a job.</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="l">Views, last 30 days</div><div class="v">${fmt(views30)}</div><div class="s">${r30.length} reels</div></div>
+    <div class="card kpi"><div class="l">Follows, last 30 days</div><div class="v">${fmt(fol30)}</div><div class="s">from reels</div></div>
+    <div class="card kpi"><div class="l">${esc(best)} reels (your best)</div><div class="v">${median(res.map(r=>r.follows_per_1k)).toFixed(1)}</div><div class="s">median follows per 1K views</div></div>
+    <div class="card kpi"><div class="l">Everything else</div><div class="v">${median(oth.map(r=>r.follows_per_1k)).toFixed(1)}</div><div class="s">median follows per 1K views</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="row between"><h3>Coming up</h3><button class="btn ghost" onclick="setTab('calendar')">Calendar →</button></div>
+      ${up.map(c=>`<div class="reel"><div><div>${esc(c.title)}</div><div class="small soft">${new Date(c.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} · ${c.kind}</div></div>${statusPill(c.status)}</div>`).join('')||'<div class="empty">Nothing scheduled</div>'}
+    </div>
+    <div class="card"><h3>Needs you</h3>
+      ${needs.length?needs.map(n=>`<div class="reel"><div>${esc(n)}</div></div>`).join(''):'<p class="muted">Nothing right now.</p>'}
+      ${S.inbox_count?`<div class="reel"><div>${S.inbox_count} new clip(s) in footage/inbox to sort</div></div>`:''}
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Ask Claude</h3><p class="muted small">Click to copy, then paste into a Claude Code session opened in the <b>content-studio</b> folder.</p>
+    <div class="grid g2">${prompts(["Write me a script about ","Edit the clips in footage/inbox into a reel for the next script on the calendar, then make 3 trial versions","Pull my last 14 days of videos from Photos and sort them","Refresh my reel stats and tell me what to double down on","Plan my next 2 weeks of content","Apply my notes on the edits that need changes"])}</div>
+  </div>`;
+}
+
+function trends(){after=()=>{};
+  const T=S.trends||[]; const day=T[0];
+  const item=(t,i)=>`<div class="card" style="margin-bottom:14px"><div class="row between"><div><span class="pill ${t.format==='talking'?'':'good'}">${esc(t.format||'')}</span> <span class="small soft">from <a href="${esc(t.source&&t.source.link)}" target="_blank" style="color:inherit">@${esc(t.source&&t.source.handle)}</a> · ${esc(t.source&&t.source.views)} views</span></div>${t.draft_edit?'<span class="pill mid">draft ready</span>':''}</div>
+    <h3 style="margin-top:8px">${esc(t.her_version)}</h3><p class="small muted">Why it's working: ${esc(t.source&&t.source.why)}</p>
+    ${t.script?`<label>Script</label><div class="mdview">${esc(t.script)}</div>`:''}
+    ${t.shot_list?`<label>Shot list</label><div class="mdview">${esc(Array.isArray(t.shot_list)?t.shot_list.map((x,j)=>(j+1)+'. '+x).join('\n'):t.shot_list)}</div>`:''}
+    ${t.onscreen?`<label>On-screen text</label><div>${esc(t.onscreen)}</div>`:''}
+    <label>Caption</label><div class="small">${esc(t.caption)}</div>
+    <div class="small soft" style="margin-top:8px">Style: ${esc(t.style)} · Audio: ${esc(t.audio_note||'pick a trending sound in the app')} · Footage: ${esc(Array.isArray(t.footage)?t.footage.join(', '):t.footage||'')}</div>
+    ${t.draft_edit?`<div class="row" style="margin-top:10px"><button class="btn primary" onclick="setTab('edits')">Watch the draft →</button></div>`:''}</div>`;
+  return `<h1>today's trends</h1><p class="sub">Every morning Claude checks creators in your niche for reels going viral, then turns 4 to 5 of them into your version: a script, or a shot list plus a draft edit from your own clips.</p>
+  ${day?`<p class="muted">${new Date(day.date+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p>${day.items.map(item).join('')}
+  ${T.length>1?`<details class="card"><summary>Earlier days (${T.length-1})</summary>${T.slice(1).map(d=>`<h3 style="margin-top:14px">${d.date}</h3>${d.items.map(item).join('')}`).join('')}</details>`:''}`
+  :`<div class="empty">The first scout runs tomorrow morning. Watchlist: brain/watchlist.md</div>`}`;
+}
+
+function brain(){
+  const files=Object.keys(S.brain); selBrain=selBrain||files[0];
+  after=()=>{$('#bsave').onclick=()=>{S.brain[selBrain]=$('#btext').value;save('brain/'+selBrain,S.brain[selBrain])}};
+  return `<h1>my brain</h1><p class="sub">Everything Claude knows about you. Every script, caption and edit reads these first. Edit anything here and save.</p>
+  <div class="split"><div class="card">${files.map(f=>`<div class="list-item ${f===selBrain?'on':''}" onclick="selBrain='${f}';render()">${f.replace('.md','').replace('-',' ')}</div>`).join('')}
+  <p class="small soft" style="padding:8px 12px">Tell Claude new facts ("add that I…") and it updates these.</p></div>
+  <div class="card"><div class="row between"><h3>${selBrain}</h3><button class="btn primary" id="bsave">Save</button></div><textarea id="btext" style="min-height:560px;margin-top:10px">${esc(S.brain[selBrain])}</textarea></div></div>`;
+}
+
+function working(){
+  const R=S.reels.filter(r=>r.follows_per_1k!=null);
+  const B={double:[],keep:[],dont:[]};R.forEach(r=>{const b=bucket(r);if(b)B[b].push(r)});
+  B.double.sort((a,b)=>b.follows_per_1k-a.follows_per_1k);B.keep.sort((a,b)=>b.follows_per_1k-a.follows_per_1k);B.dont.sort((a,b)=>b.views-a.views);
+  const cats={};R.forEach(r=>{(cats[r.category]=cats[r.category]||[]).push(r)});
+  const crow=Object.entries(cats).map(([c,a])=>({c,n:a.length,f:a.reduce((x,r)=>x+r.follows,0)/a.reduce((x,r)=>x+r.views,0)*1000,v:median(a.map(r=>r.views))})).sort((a,b)=>b.f-a.f);
+  const maxf=Math.max(...crow.map(x=>x.f));
+  const col=(k,t,cls,why)=>`<div class="card"><div class="row between"><h3>${t}</h3><span class="pill ${cls}">${B[k].length}</span></div><p class="small muted">${why}</p>
+    ${B[k].slice(0,7).map(r=>`<div class="reel"><div><a href="${esc(r.link)}" target="_blank">${esc(r.title)}</a><div class="small soft">${r.type} · ${fmt(r.views)} views · ${r.category}</div></div><div class="n" style="text-align:right"><b>${r.follows_per_1k}</b><div class="small soft">/1K</div></div></div>`).join('')}</div>`;
+  const rows=[...S.reels].sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (x>y?1:x<y?-1:0)*sortDir});
+  const th=(k,l,n)=>`<th class="${n?'n':''}" onclick="sortDir=sortKey==='${k}'?-sortDir:-1;sortKey='${k}';render()">${l}${sortKey===k?(sortDir>0?' ↑':' ↓'):''}</th>`;
+  after=()=>{};
+  return `<h1>what's working</h1><p class="sub">All ${S.reels.length} reels, ranked by <b>follows per 1K views</b>, the number that actually grows the account. Stats as of the last refresh. Ask Claude to "refresh my stats" any time.</p>
+  <div class="grid g3">${col('double','Double down','good','4+ follows per 1K. Make more like these.')}${col('keep','Keep testing','mid','In between. Try a new hook or format.')}${col('dont','Don\'t make again','bad','Views but under 0.5 follows per 1K. Fun, but they don\'t grow you.')}</div>
+  <div class="card" style="margin-top:14px"><h3>By category</h3><p class="small muted">Follows per 1K views across every reel in the category.</p>
+   ${crow.map(x=>`<div class="row" style="margin:8px 0"><div style="width:150px" class="small">${esc(x.c)}</div><div class="bar" style="flex:1"><i style="width:${x.f/maxf*100}%"></i></div><div style="width:110px;text-align:right" class="small"><b>${x.f.toFixed(1)}</b> <span class="soft">· ${x.n} reels</span></div></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Every reel</h3><div class="tablewrap"><table><thead><tr>${th('posted','Posted')}${th('title','Reel')}${th('type','Type')}${th('category','Category')}${th('views','Views',1)}${th('saves','Saves',1)}${th('shares','Shares',1)}${th('follows','Follows',1)}${th('follows_per_1k','Per 1K',1)}</tr></thead><tbody>
+  ${rows.map(r=>`<tr><td class="soft">${r.posted}</td><td><a href="${esc(r.link)}" target="_blank" style="color:inherit">${esc(r.title)}</a></td><td>${r.type}</td><td class="small">${esc(r.category)}</td><td class="n">${fmt(r.views)}</td><td class="n">${fmt(r.saves)}</td><td class="n">${fmt(r.shares)}</td><td class="n">${fmt(r.follows)}</td><td class="n"><b>${r.follows_per_1k??'—'}</b></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function calendar(){
+  if(calMonth==null)calMonth=0;
+  const t0=new Date(today+'T12:00'); const start=new Date(t0); start.setDate(t0.getDate()-((t0.getDay()+6)%7)+calMonth*7);
+  const days=[];for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d)}
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const unsched=S.scripts.filter(s=>s.status!=='posted'&&!S.calendar.some(c=>c.script_id===s.id));
+  const dot=st=>{const c=/ready|approved|posted/.test(st)?'var(--good)':/needs/.test(st)?'var(--bad)':/review|research/.test(st)?'var(--mid)':'var(--soft)';return `<div class="small" style="margin-top:3px;color:${c}">● ${esc(st)}</div>`};
+  after=()=>{
+    document.querySelectorAll('.ev').forEach(e=>e.ondragstart=ev=>ev.dataTransfer.setData('text',e.dataset.k));
+    document.querySelectorAll('.day').forEach(d=>{d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+      d.ondrop=e=>{e.preventDefault();const k=e.dataTransfer.getData('text');const date=d.dataset.date;
+        if(k.startsWith('cal:')){S.calendar[+k.slice(4)].date=date}else if(k.startsWith('s:')){const s=S.scripts.find(x=>x.id===k.slice(2));S.calendar.push({date,script_id:s.id,kind:'reel',title:s.topic.toLowerCase(),status:s.status==='written'?'ready to film':s.status})}
+        save('calendar',S.calendar);render()}});
+  };
+  const fmtD=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  return `<h1>calendar</h1><p class="sub">Drag a post to move it. Drag an unscheduled script onto a day to schedule it. Click a post to open its script.</p>
+  <div class="row between" style="margin-bottom:12px"><div class="row"><button class="btn" onclick="calMonth-=2;render()">←</button><h2>${fmtD(days[0])} – ${fmtD(days[27])}</h2><button class="btn" onclick="calMonth+=2;render()">→</button>${calMonth?'<button class="btn ghost" onclick="calMonth=0;render()">This week</button>':''}</div>
+  <div class="row small"><span class="pill">reel</span><span class="pill mid">trial</span></div></div>
+  ${unsched.length?`<div class="card" style="margin-bottom:12px"><div class="small muted" style="margin-bottom:6px">Not scheduled yet: drag onto a day</div><div class="row">${unsched.map(s=>`<div class="ev reel-k" draggable="true" data-k="s:${s.id}" style="margin:0">${esc(s.topic)}</div>`).join('')}</div></div>`:''}
+  <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}
+  ${days.map(d=>{const k=iso(d);const evs=S.calendar.map((c,i)=>[c,i]).filter(([c])=>c.date===k);
+    return `<div class="day ${k<today?'past':''} ${k===today?'today':''}" data-date="${k}"><div class="d">${d.getDate()===1||k===iso(days[0])?d.toLocaleDateString(undefined,{month:'short'})+' ':''}${d.getDate()}</div>${evs.map(([c,i])=>`<div class="ev ${c.kind}-k" draggable="true" data-k="cal:${i}" onclick="openCal(${i})">${esc(c.title)}${dot(c.status)}</div>`).join('')}</div>`}).join('')}</div>`;
+}
+function openCal(i){const c=S.calendar[i];if(c.script_id){selScript=c.script_id;setTab('scripts')}else if(c.carousel){setTab('carousels')}}
+
+function scripts(){
+  const F=S.scripts.filter(s=>scriptFilter==='all'||s.status===scriptFilter);
+  if(!selScript||!S.scripts.find(s=>s.id===selScript))selScript=(F[0]||S.scripts[0]||{}).id;
+  const s=S.scripts.find(x=>x.id===selScript)||{};
+  const words=(s.script||'').split(/\s+/).filter(Boolean).length;
+  after=()=>{
+    const f=['hook','script','caption','status','style'];
+    $('#ssave').onclick=()=>{f.forEach(k=>s[k]=$('#s_'+k).value);s.trial_hooks=$('#s_trials').value.split('\n').map(x=>x.trim()).filter(Boolean);save('scripts',S.scripts);render()};
+    $('#s_script').oninput=e=>{const w=e.target.value.split(/\s+/).filter(Boolean).length;$('#wc').textContent=`${w} words · about ${Math.round(w/2.6)}s spoken`};
+  };
+  const counts=st=>S.scripts.filter(x=>st==='all'||x.status===st).length;
+  return `<h1>scripts</h1><p class="sub">Every script, so nothing overlaps. Claude checks this list before writing anything new. ${S.scripts.filter(x=>x.status==='posted').length} posted, ${counts('written')} ready to film, ${counts('idea')} ideas.</p>
+  <div class="row" style="margin-bottom:12px">${['all','written','idea','filmed','posted'].map(t=>`<button class="btn ${scriptFilter===t?'primary':''}" onclick="scriptFilter='${t}';selScript=null;render()">${t} · ${counts(t)}</button>`).join('')}</div>
+  <div class="split"><div class="card" style="max-height:760px;overflow:auto">${F.map(x=>`<div class="list-item ${x.id===selScript?'on':''}" onclick="selScript='${x.id}';render()"><div>${esc(x.topic)}</div><div class="row small soft" style="margin-top:3px">${statusPill(x.status)} ${x.posted?esc(x.posted):''}</div></div>`).join('')}</div>
+  <div class="card">${s.id?`<div class="row between"><h2>${esc(s.topic)}</h2><button class="btn primary" id="ssave">Save</button></div>
+   ${s.question?`<p class="muted small">Answers: ${esc(s.question)}</p>`:''}
+   <div class="grid g2"><div><label>Status</label><select id="s_status">${['idea','written','filmed','posted'].map(o=>`<option ${o===s.status?'selected':''}>${o}</option>`).join('')}</select></div>
+   <div><label>Editing style</label><select id="s_style">${S.styles.map(o=>`<option value="${o.id}" ${o.id===(s.style||'talking-head')?'selected':''}>${esc(o.name)}</option>`).join('')}</select></div></div>
+   <label>Hook (first line)</label><input id="s_hook" value="${esc(s.hook)}">
+   <label>Script</label><textarea id="s_script" style="min-height:260px">${esc(s.script)}</textarea><div class="small soft" id="wc">${words} words · about ${Math.round(words/2.6)}s spoken</div>
+   <label>Caption</label><textarea id="s_caption" style="min-height:70px">${esc(s.caption)}</textarea>
+   <label>Trial reel hooks (one per line)</label><textarea id="s_trials" style="min-height:80px">${esc((s.trial_hooks||[]).join('\n'))}</textarea>
+   ${s.onscreen?`<label>On-screen text</label><div class="small">${s.onscreen.map(esc).join('<br>')}</div>`:''}
+   ${s.link?`<p><a href="${esc(s.link)}" target="_blank">Open posted reel →</a></p>`:''}
+   <label>Ask Claude</label><div class="grid">${prompts([`Edit my clips for "${s.topic}" (they're in footage/inbox)`,`Rewrite the "${s.topic}" script, it sounds too try-hard`])}</div>`:'<div class="empty">No scripts</div>'}</div></div>`;
+}
+
+function styles(){after=()=>{};
+  return `<h1>styling board</h1><p class="sub">Every editing style the editor knows. Paste a creator's reel link into Claude ("learn this style: …") and it adds one here.</p>
+  <div class="grid g3">${S.styles.map(s=>`<div class="card"><div class="row between"><h3>${esc(s.name)}</h3><span class="pill grey">${s.id}</span></div><p class="small"><b>Use for:</b> ${esc(s.use_for)}</p><p class="small muted">${esc(s.description)}</p>
+  <div class="small soft">Captions: ${s.captions.enabled?`${s.captions.case}, ${s.captions.words_per_line} words at a time, ${s.captions.font} ${s.captions.size}px`:'off'}<br>Hook: ${s.hook.seconds?s.hook.seconds+'s':'whole reel'}, ${s.hook.font}<br>Silence cutting: ${s.cut.enabled?'on (gaps over '+s.cut.min_silence+'s)':'off'}<br>Reference: ${esc(s.reference||'')}</div></div>`).join('')}</div>
+  <div class="card" style="margin-top:14px"><h3>Ask Claude</h3><div class="grid g2">${prompts(["Learn this editing style and add it to my styling board: <paste reel link>","Make the talking-head captions bigger and yellow"])}</div></div>`;
+}
+
+function edits(){
+  after=()=>{document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{const i=+b.dataset.note;const v=document.getElementById('v'+i);const t=v?v.currentTime.toFixed(1):'0';const inp=document.getElementById('n'+i);inp.value=(inp.value?inp.value+'\n':'')+`@${t}s: `;inp.focus()});
+    document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const [i,st]=b.dataset.st.split('|');const e=S.edits[+i];e.status=st;e.notes=document.getElementById('n'+i).value;save('edits',S.edits);render()})};
+  return `<h1>edits</h1><p class="sub">Every reel Claude has edited. Watch it, pause where something's off, click <b>Note at this second</b>, then approve or send it back. Claude picks up your notes when you say "apply my notes".</p>
+  ${S.edits.length?S.edits.map((e,i)=>`<div class="card" style="margin-bottom:14px"><div class="row between"><div><h3>${esc(e.name)}</h3><div class="small soft">${e.duration}s · style ${e.style} · ${e.rendered}</div></div>${statusPill(e.status)}</div>
+   <div class="grid g2" style="margin-top:12px"><video id="v${i}" src="/${e.file}" controls playsinline preload="metadata"></video>
+   <div><label>Hook</label><div>${esc(e.hook||'—')}</div><label>Your notes</label><textarea id="n${i}" placeholder="@3.2s: cut this pause">${esc(e.notes||'')}</textarea>
+   <div class="row" style="margin-top:10px"><button class="btn" data-note="${i}">Note at this second</button><button class="btn primary" data-st="${i}|approved">Approve</button><button class="btn" data-st="${i}|needs changes">Needs changes</button><button class="btn ghost" onclick="reveal('${e.file}')">Show in Finder</button></div>
+   ${e.trials&&e.trials.length?`<p class="small muted" style="margin-top:12px">${e.trials.length} trial versions ready, under Trial reels.</p>`:''}</div></div></div>`).join(''):`<div class="empty">No edits yet. Drop clips in <b>footage/inbox</b> and tell Claude "edit these for the next script".</div>`}`;
+}
+
+function footage(){
+  const cats=['all',...new Set(S.footage.map(f=>f.category))];
+  const F=S.footage.filter(f=>footCat==='all'||f.category===footCat);
+  after=()=>{};
+  return `<h1>footage</h1><p class="sub">Your clips, sorted by Claude into folders: talking head, b-roll, outfits, travel, food and more. ${S.footage.length} sorted · ${S.inbox_count} waiting in the inbox.</p>
+  <div class="row" style="margin-bottom:12px">${cats.map(c=>`<button class="btn ${footCat===c?'primary':''}" onclick="footCat='${c}';render()">${c} · ${c==='all'?S.footage.length:S.footage.filter(f=>f.category===c).length}</button>`).join('')}</div>
+  ${F.length?`<div class="thumbs">${F.map(f=>`<div class="thumb" title="${esc(f.note)}" onclick="playClip('${esc(f.path)}')"><img src="/${f.thumb}" loading="lazy"><span>${f.category} · ${Math.round(f.duration)}s</span></div>`).join('')}</div><div id="player" style="margin-top:14px"></div>`:
+  `<div class="empty">No footage sorted yet.<br><br>Drop or AirDrop videos into <b>content-studio/footage/inbox</b>, or ask Claude to pull them from Photos.</div>`}
+  <div class="card" style="margin-top:14px"><h3>Ask Claude</h3><div class="grid g2">${prompts(["Pull my last 14 days of videos from Photos and sort them","Sort the clips in footage/inbox","Make a 15 second vibe reel from my broll-campus clips"])}</div></div>`;
+}
+function playClip(p){$('#player').innerHTML=`<div class="card"><div class="row between"><b>${esc(p)}</b><button class="btn ghost" onclick="reveal('${p}')">Show in Finder</button></div><video src="/${p}" controls autoplay playsinline style="margin-top:10px;max-height:600px"></video></div>`}
+
+function carousels(){after=()=>{};
+  return `<h1>carousels</h1><p class="sub">Claude turns any script into a first-draft carousel (1080×1350). Click <b>Show in Finder</b>, then AirDrop the slides to your phone.</p>
+  ${S.carousels.length?S.carousels.map(c=>`<div class="card" style="margin-bottom:14px"><div class="row between"><div><h3>${esc(c.title)}</h3><div class="small soft">${c.slides.length} slides · ${c.theme}</div></div><div class="row">${statusPill(c.status)}<button class="btn" onclick="reveal('${c.slides[0]}')">Show in Finder</button></div></div><div class="slides" style="margin-top:12px">${c.slides.map(s=>`<img src="/${s}?v=${Date.now()}">`).join('')}</div></div>`).join(''):'<div class="empty">No carousels yet.</div>'}`;
+}
+
+function trials(){after=()=>{};
+  const withT=S.edits.filter(e=>e.trials&&e.trials.length), planned=S.scripts.filter(s=>s.status!=='posted'&&(s.trial_hooks||[]).length);
+  return `<h1>trial reels</h1><p class="sub">Every approved reel gets 3 trial versions with a different hook. Trial reels are shown only to people who don't follow you yet. <b>Nothing is posted without you</b>: post them in Instagram (New reel → Trial).</p>
+  ${withT.map(e=>`<div class="card" style="margin-bottom:14px"><div class="row between"><h3>${esc(e.name)}</h3><button class="btn ghost" onclick="reveal('${e.trials[0]}')">Show in Finder</button></div><div class="grid g3" style="margin-top:12px">${e.trials.map((t,i)=>`<div><video src="/${t}" controls playsinline preload="metadata"></video><div class="small muted">trial ${i+1}</div></div>`).join('')}</div></div>`).join('')}
+  <div class="card"><h3>Hooks ready for upcoming reels</h3>${planned.map(s=>`<div class="reel"><div><b>${esc(s.topic)}</b><div class="small muted">${s.trial_hooks.map(esc).join(' · ')}</div></div>${statusPill(s.status)}</div>`).join('')||'<p class="muted">None yet.</p>'}</div>`;
+}
+
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+load();
+window.addEventListener('focus',()=>{if(!document.querySelector('textarea:focus,input:focus'))load()});
+</script>
+</body>
+</html>
